@@ -1,0 +1,7 @@
+﻿services:
+  endervault:
+    image: endervault
+    build:
+      context: .
+      dockerfile: endervault/Dockerfile
+

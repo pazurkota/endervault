@@ -1,0 +1,58 @@
+# Build
+[Bb]in/
+[Oo]bj/
+[Aa]rtifacts/
+[Pp]ublish/
+*.binlog
+
+# NuGet
+/packages/
+*.nupkg
+*.snupkg
+project.lock.json
+
+# JetBrains Rider / ReSharper
+.idea/
+*.iml
+_ReSharper*/
+*.DotSettings.user
+
+# Visual Studio / VS Code
+.vs/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.rsuser
+
+# Testy i pokrycie kodu
+[Tt]est[Rr]esult*/
+*.trx
+*.coverage
+*.coveragexml
+coverage*.json
+coverage*.xml
+coverage*.info
+BenchmarkDotNet.Artifacts/
+
+# Sekrety i konfiguracja lokalna
+.env
+.env.*
+!.env.example
+appsettings.Local.json
+appsettings.*.Local.json
+secrets.json
+*.pfx
+
+# Logi i pliki tymczasowe
+*.log
+*.tmp
+*.swp
+*~
+
+# System operacyjny
+.DS_Store
+Thumbs.db
+Desktop.ini
+.directory
