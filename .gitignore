@@ -43,6 +43,7 @@ BenchmarkDotNet.Artifacts/
 appsettings.Local.json
 appsettings.*.Local.json
 secrets.json
+client_secret*.json
 *.pfx
 
 # Logs and temporary files
