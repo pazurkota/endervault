@@ -1,6 +1,5 @@
 <Solution>
-  <Folder Name="/Solution Items/">
-    <File Path="compose.yaml" />
-  </Folder>
+  <Folder Name="/Solution Items/" />
+  <Project Path="endervault.Tests\endervault.Tests.csproj" />
   <Project Path="endervault/endervault.csproj" />
 </Solution>

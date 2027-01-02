@@ -26,7 +26,7 @@ _ReSharper*/
 *.sln.docstates
 *.rsuser
 
-# Testy i pokrycie kodu
+# Tests and code coverage
 [Tt]est[Rr]esult*/
 *.trx
 *.coverage
@@ -36,7 +36,7 @@ coverage*.xml
 coverage*.info
 BenchmarkDotNet.Artifacts/
 
-# Sekrety i konfiguracja lokalna
+# Secrets and local configuration
 .env
 .env.*
 !.env.example
@@ -45,13 +45,13 @@ appsettings.*.Local.json
 secrets.json
 *.pfx
 
-# Logi i pliki tymczasowe
+# Logs and temporary files
 *.log
 *.tmp
 *.swp
 *~
 
-# System operacyjny
+# Operating system
 .DS_Store
 Thumbs.db
 Desktop.ini
