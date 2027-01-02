@@ -1,16 +1,15 @@
-﻿// Example code to test MinecraftWorldService.cs
+using endervault.Commands;
+using Spectre.Console.Cli;
 
-/*
-using endervault.Services;
+var app = new CommandApp();
 
-string mcWorldPath = "/example/path";
+app.Configure(config =>
+{
+    config.SetApplicationName("endervault");
 
-var mcService = new MinecraftWorldService();
-var world = mcService.GetWorld(mcWorldPath);
+    config.AddCommand<InfoCommand>("info")
+        .WithDescription("Show information about a Minecraft world.")
+        .WithExample("info", "~/.minecraft/saves/MyWorld");
+});
 
-Console.WriteLine($"{world.Name}");
-Console.WriteLine($"{world.Path}");
-Console.WriteLine($"{world.McVersion}");
-*/
-
-Console.WriteLine("Hello from EnderVault! (If you see this message, everything works!)");
+return app.Run(args);
