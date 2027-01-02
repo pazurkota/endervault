@@ -1,20 +1,12 @@
 using endervault.Services;
-using Spectre.Console;
+using static endervault.Tests.Commands.ConsoleApp;
 using static endervault.Tests.SavesDirectory;
 
 namespace endervault.Tests.Commands;
 
-/// <summary>
-/// Runs the "info" command through the application entry point,
-/// so its registration and argument parsing are tested as well.
-/// </summary>
+[Collection(ConsoleApp.Collection)]
 public sealed class InfoCommandTests : IDisposable
 {
-    // Spectre.Console.Cli keeps the console from its first run for the whole process,
-    // so every run has to write to the same writers.
-    private static readonly StringWriter Output = new();
-    private static readonly StringWriter Error = new();
-
     private readonly SavesDirectory _saves = new();
 
     public void Dispose() => _saves.Dispose();
@@ -111,36 +103,4 @@ public sealed class InfoCommandTests : IDisposable
 
     private static string[] Lines(string output) =>
         output.Split(Environment.NewLine, StringSplitOptions.RemoveEmptyEntries);
-
-    // Console output is global. Tests within one class do not run in parallel,
-    // so other classes that capture it must share a collection with this one.
-    private static (int ExitCode, string Output, string Error) Run(params string[] args)
-    {
-        var (originalOut, originalError, originalConsole) = (Console.Out, Console.Error, AnsiConsole.Console);
-        Output.GetStringBuilder().Clear();
-        Error.GetStringBuilder().Clear();
-
-        try
-        {
-            Console.SetOut(Output);
-            Console.SetError(Error);
-            AnsiConsole.Console = AnsiConsole.Create(new AnsiConsoleSettings
-            {
-                Ansi = AnsiSupport.No,
-                // Without this, colors are forced on when running on a CI server.
-                Enrichment = new ProfileEnrichment { UseDefaultEnrichers = false },
-                Out = new AnsiConsoleOutput(Output)
-            });
-
-            var entryPoint = typeof(MinecraftWorldService).Assembly.EntryPoint!;
-            var exitCode = (int)entryPoint.Invoke(null, [args])!;
-            return (exitCode, Output.ToString(), Error.ToString());
-        }
-        finally
-        {
-            Console.SetOut(originalOut);
-            Console.SetError(originalError);
-            AnsiConsole.Console = originalConsole;
-        }
-    }
 }
